@@ -1,0 +1,99 @@
+{
+  "version": "1.0.0",
+  "date": "2026-12-13",
+  "evidence": "Offline finite sensitivity study. No physical qualification or population inference.",
+  "runtime": "Python 3.12 standard library, fixed independent streams per environment, no external calls or paid spend.",
+  "retention": "No substitutions. Record all scheduled cases including infeasible and unsupported outcomes. Abort on invariant breach. First capture is exclusive. Change a frozen method only in a successor.",
+  "study": "AE-11",
+  "hypothesis": "At the same pilot false-alert budget, combining coarse and local evidence cuts missed or late synthetic hazardous encounters by at least 15% relative to the coarse score, while staying below 30 false alerts per 1000 benign windows in every held-out environment.",
+  "sources": "NTSB AIR-26-07 motivates distinct prevention and impact tolerance branches. Historical rates and event counts from FAA-hosted ARAC Rotorcraft Bird Strike Working Group report, section around Fig. 4 and Table 2, only contextual. Synthetic windows do not map to flight hours.",
+  "observed": {
+    "reports_per_100k_flight_h": {
+      "2010": 3.99,
+      "2014": 5.95
+    },
+    "bin_names": [
+      "one",
+      "2_to_10",
+      "11_to_100",
+      "unknown"
+    ],
+    "events_1990_to_2016_02": {
+      "part_27": [
+        1186,
+        43,
+        3,
+        1
+      ],
+      "part_29": [
+        312,
+        18,
+        2,
+        1
+      ]
+    }
+  },
+  "reporting_fractions": [
+    0.5,
+    0.75,
+    1
+  ],
+  "environments": {
+    "pilot": {
+      "seed": 127,
+      "windows": 12000,
+      "visibility": 1,
+      "local_bias": 0
+    },
+    "estuary": {
+      "seed": 401,
+      "windows": 18000,
+      "visibility": 0.92,
+      "local_bias": 0
+    },
+    "city": {
+      "seed": 402,
+      "windows": 18000,
+      "visibility": 0.85,
+      "local_bias": 0.6
+    },
+    "low_visibility": {
+      "seed": 403,
+      "windows": 18000,
+      "visibility": 0.35,
+      "local_bias": 0.2
+    }
+  },
+  "classes": [
+    "large_bird",
+    "small_bird",
+    "other_object"
+  ],
+  "synthetic_prevalence": 0.05,
+  "score_weights": {
+    "coarse": [
+      1,
+      0
+    ],
+    "combined": [
+      0.45,
+      0.55
+    ]
+  },
+  "design": "Gaussian scores share background noise. Positive cases shift each channel by class. Negative windows share the same background across arms. Local bias affects both labels. Pilot picks the lowest tenth-unit threshold meeting the false alert budget separately per arm. Main holds thresholds fixed without fitting. No live detector or flight guidance.",
+  "timeliness_s": 5,
+  "additional_latency_s": [
+    0,
+    3
+  ],
+  "tolerance_effect": [
+    0,
+    0.4
+  ],
+  "severity_weights": [
+    4,
+    1,
+    2
+  ],
+  "analysis": "For each environment and latency, compare timely detections, missed or delayed signals, lead time and false positives. Evaluate an independent hypothetical severity reduction of 40% on residual encounter burden, holding encounters fixed. Require exact confusion-matrix, per-class and monotonicity checks. Never estimate an accident's preventability."
+}
